@@ -1,0 +1,47 @@
+create database update_aula
+default character SET utf8mb4
+collate utf8mb4_0900_ai_ci;
+
+use update_aula;
+
+drop database update_aula;
+
+
+create table if not exists produtos (
+    id int auto_increment primary key,
+    nome varchar(50),
+    categoria varchar(30),
+    preco decimal(10,2),
+    estoque int
+) default charset = utf8mb4;
+
+
+INSERT INTO produtos (nome, categoria, preco, estoque) VALUES
+('notebook gamer', 'eletrônicos', 3500.00, 10),
+('smartphone xiaomi', 'celulares', 2200.00, 15),
+('tablet lenovo', 'eletrônicos', 1800.00, 7),
+('mesa de escritório', 'móveis', 750.00, 12),
+('impressora hp', 'eletrônicos', 650.00, 9),
+('caixa de som jbl', 'áudio', 300.00, 20);
+
+
+create table if not exists clientes (
+    id int auto_increment primary key,
+    nome varchar(100),
+    email varchar(100),
+    cidade varchar(50)
+) default charset = utf8mb4;
+
+
+INSERT INTO clientes (nome, email, cidade) VALUES
+('Matheus Silva', 'matheus.silva@gmail.com', 'Curitiba'),
+('Victor Carvalho', 'victor.carvalho@gmail.com', 'Maringá'),
+('João Reis', 'joao.reis@gmail.com', 'Santa Catarima'),
+('Sofia Barbosa', 'sofia.barbosa@gmail.com', 'Campo Mourão'),
+('Alice Koziel', 'alice.koziel@gmail.com', 'Rio de Janeiro'),
+('Carla Ribeira', 'carla.ribeira@gmail.com', 'São Paulo');
+
+
+SELECT * FROM produtos;
+
+SELECT * FROM clientes;
